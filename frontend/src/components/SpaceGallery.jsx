@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { searchGallery, getVideoAsset } from "../services/api";
 import "./SpaceGallery.css";
 import Loader from "./Loader";
@@ -30,20 +30,20 @@ const SpaceGallery = () => {
     const [selected, setSelected] =
         useState(null);
 
-    const search = useCallback(async () => {
-        setLoading(true);
-        try {
-            const res = await searchGallery(query, mediaType);
-            setItems(res.data.collection.items);
-        } catch (err) {
-            console.log(err);
-        }
-        setLoading(false);
-    }, [query, mediaType]);
-
     useEffect(() => {
-        search();
-    }, [search]);
+        const fetchData = async () => {
+            setLoading(true);
+            try {
+                const res = await searchGallery(query, mediaType);
+                setItems(res.data.collection.items);
+            } catch (err) {
+                console.log(err);
+            }
+            setLoading(false);
+        };
+
+        fetchData();
+    }, [query, mediaType]);
 
     const openVideo =
         async (id) => {

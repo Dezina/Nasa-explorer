@@ -1,0 +1,174 @@
+.space-heading {
+    text-align: left !important;
+    /* ✅ override */
+}
+
+.gallery {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 22px;
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+
+.gallery h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.searchSelect,
+.mediaSelect {
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: none;
+    font-size: 14px;
+    background:
+        rgba(255, 255, 255, 0.08);
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    box-shadow:
+        0 0 10px rgba(79, 172, 254, 0.4);
+    transition: 0.3s;
+}
+
+.searchSelect:hover,
+.mediaSelect:hover {
+    box-shadow:
+        0 0 18px rgba(79, 172, 254, 0.7);
+}
+
+/* dropdown options */
+.searchSelect option,
+.mediaSelect option {
+    color: black;
+}
+
+/* loading text */
+.loading {
+    text-align: center;
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+/* grid layout */
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+/* image card */
+.grid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.35s;
+    box-shadow:
+        0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.grid img:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 20px rgba(79, 172, 254, 0.6);
+}
+
+
+
+/* video card */
+.videoCard {
+    background:
+        rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    box-shadow:
+        0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.videoCard:hover {
+    transform: scale(1.04);
+    box-shadow:
+        0 0 18px rgba(79, 172, 254, 0.6);
+}
+
+.videoCard img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.videoCard p {
+    font-size: 12px;
+    margin-top: 6px;
+    opacity: 0.8;
+}
+
+/* modal background */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+/* image preview */
+.modal img {
+    max-width: 85%;
+    max-height: 85%;
+    border-radius: 12px;
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.videoPlayer {
+    width: 80vw;
+    max-height: 80vh;
+    border-radius: 12px;
+    background: black;
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+@media(max-width:600px) {
+    .grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(130px, 1fr));
+    }
+
+    .videoPlayer {
+        width: 95vw;
+    }
+
+    .searchSelect,
+    .mediaSelect {
+        width: 100%;
+    }
+
+}

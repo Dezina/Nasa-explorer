@@ -1,0 +1,83 @@
+.asteroid-card {
+  position: relative;
+  padding: 20px;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+  background: url("https://cdn.mos.cms.futurecdn.net/LYaCBz6UWwB4om83KHvtT7.gif") center/cover no-repeat;
+  backdrop-filter: blur(6px);
+}
+
+.asteroid-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 20, 0.65);
+  z-index: 0;
+}
+
+.asteroid-card * {
+  position: relative;
+  z-index: 1;
+}
+
+.ai-summary {
+  margin: 15px 0;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.chart {
+  display: flex;
+  height: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.danger-bar {
+  background: #ff4d4d;
+}
+
+.safe-bar {
+  background: #4caf50;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.stats h3 {
+  font-size: 22px;
+}
+
+.danger {
+  color: #ff6b6b;
+}
+
+.safe {
+  color: #4caf50;
+}
+
+.asteroid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.asteroid-item {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { searchGallery, getVideoAsset } from "../services/api";
 import "./SpaceGallery.css";
 import Loader from "./Loader";
@@ -30,7 +30,7 @@ const SpaceGallery = () => {
     const [selected, setSelected] =
         useState(null);
 
-    const search = async () => {
+    const search = useCallback(async () => {
         setLoading(true);
         try {
             const res = await searchGallery(query, mediaType);
@@ -39,12 +39,11 @@ const SpaceGallery = () => {
             console.log(err);
         }
         setLoading(false);
-
-    };
+    }, [query, mediaType]);
 
     useEffect(() => {
         search();
-    }, [query, mediaType]);
+    }, [search]);
 
     const openVideo =
         async (id) => {
@@ -86,7 +85,7 @@ const SpaceGallery = () => {
                 </select>
             </div>
             {
-                loading && <Loader/>
+                loading && <Loader />
             }
             <div className="grid">
                 {
